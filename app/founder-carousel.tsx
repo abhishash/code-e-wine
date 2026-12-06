@@ -5,30 +5,30 @@ import { useState } from "react";
 
 const founders = [
   {
-    name: "Shivam Singh",
+    name: "AbhiShek Kumar",
     role: "Founder & Strategy",
-    initial: "S",
+    initial: "A",
     description:
       "Shapes product thinking and helps teams align ambition with the clearest possible path to impact.",
   },
   {
-    name: "Ananya Rao",
+    name: "Akash kumar",
     role: "Founder & Product",
     initial: "A",
     description:
       "Leads product direction, user experience, and strategic decisions that turn vision into momentum.",
   },
   {
-    name: "Vikram Yadav",
+    name: "Abhishek kumar",
     role: "Founder & Engineering",
-    initial: "V",
+    initial: "A",
     description:
       "Builds reliable systems, product infrastructure, and technical foundations that support sustainable growth.",
   },
   {
-    name: "Nikita Sharma",
+    name: "Jyoti Prakash",
     role: "Founder & Growth",
-    initial: "N",
+    initial: "J",
     description:
       "Connects strategic opportunity with go-to-market decisions and long-term value creation.",
   },

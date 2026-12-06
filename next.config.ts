@@ -5,6 +5,20 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "5000",
+        pathname: "/**",
+      },
+    ],
+  },
+  env: {
+    API_URL: process.env.API_URL,
+    ASSETS_URL: process.env.ASSETS_URL,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
