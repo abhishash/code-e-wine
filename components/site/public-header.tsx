@@ -52,7 +52,7 @@ export default function PublicHeader() {
           <Link href="/projects" aria-current={pathname.startsWith('/projects') ? 'page' : undefined} onClick={closeMenu}>Projects</Link>
           <Link href="/contact" aria-current={pathname.startsWith('/contact') ? 'page' : undefined} onClick={closeMenu}>Contact</Link>
         </nav>
-        <Link className="cr-header-cta" href="/contact">Start a project <ArrowUpRight aria-hidden="true" /></Link>
+        <Link className="cr-button cr-button-dark" href="/contact">Start a project <ArrowUpRight aria-hidden="true" /></Link>
       </div>
     </header>
   );
