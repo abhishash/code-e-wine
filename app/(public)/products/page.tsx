@@ -10,9 +10,9 @@ const ArrowUpRight = () => (
 );
 
 export const metadata: Metadata = {
-  title: "Our Products — Business Software Solutions | Codex Pro",
+  title: "Our Products — Business Software Solutions | CodeRobo",
   description:
-    "Explore adaptable business software solutions from Codex Pro, including CRM, service operations, customer portals, and real-time collaboration tools.",
+    "Explore adaptable business software solutions from CodeRobo, including CRM, service operations, customer portals, and real-time collaboration tools.",
 };
 
 export default function ProductsPage() {

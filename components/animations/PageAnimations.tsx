@@ -20,6 +20,7 @@ export default function PageAnimations({
 
         // Respect accessibility settings
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            root.querySelectorAll<HTMLVideoElement>("video[autoplay]").forEach((video) => video.pause());
             return;
         }
 
@@ -132,6 +133,52 @@ export default function PageAnimations({
                         toggleActions: "play none none none",
                     },
                 });
+            });
+
+            // Public page sections rise into view with a gentle opacity fade.
+            gsap.utils.toArray<HTMLElement>(".cr-home > section:not(.cr-hero):not(.cr-capability-strip), .cr-page > section:not(.cr-page-hero):not(.cr-detail-hero)").forEach((section) => {
+                gsap.from(section, {
+                    y: 28,
+                    opacity: 0,
+                    duration: 0.75,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 90%",
+                        toggleActions: "play none none none",
+                    },
+                });
+            });
+
+            // Draw the embedded-system wiring when its illustration enters view.
+            gsap.utils.toArray<HTMLElement>(".cr-board-visual").forEach((board) => {
+                const wiring = board.querySelectorAll<HTMLElement>(".cr-board-line");
+                const nodes = board.querySelectorAll<HTMLElement>(".cr-board-node");
+                const circuitTimeline = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: board,
+                        start: "top 82%",
+                        toggleActions: "play none none none",
+                        once: true,
+                    },
+                    onStart: () => board.classList.add("is-powered"),
+                });
+
+                circuitTimeline
+                    .fromTo(wiring, { clipPath: "inset(0 100% 0 0)" }, {
+                        clipPath: "inset(0 0% 0 0)",
+                        duration: 0.9,
+                        stagger: 0.2,
+                        ease: "power2.inOut",
+                    })
+                    .fromTo(nodes, { autoAlpha: 0, y: 8, scale: 0.92 }, {
+                        autoAlpha: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 0.5,
+                        stagger: 0.14,
+                        ease: "back.out(1.5)",
+                    }, "-=0.2");
             });
 
             // HERO ART FLOATING ANIMATION

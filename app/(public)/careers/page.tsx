@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CareerApplicationForm from "./career-application-form";
-import CopyrightNotice from "../copyright-notice";
 
 const principles = [
   {
@@ -31,9 +30,9 @@ const ArrowUpRight = () => (
 );
 
 export const metadata: Metadata = {
-  title: "Careers at Codex Pro — Build Thoughtful Software",
+  title: "Careers at CodeRobo — Build Thoughtful Software",
   description:
-    "Explore careers at Codex Pro. Join a collaborative team building useful digital products with thoughtful design and dependable engineering.",
+    "Explore careers at CodeRobo. Join a collaborative team building useful digital products with thoughtful design and dependable engineering.",
 };
 
 export default function CareersPage() {
@@ -44,7 +43,7 @@ export default function CareersPage() {
           <div className="careers-hero-copy">
             <div className="about-eyebrow">
               <span className="eyebrow-dot" />
-              CAREERS AT CODEX PRO
+              CAREERS AT CODEROBO
             </div>
             <h1>
               Do thoughtful work.
@@ -87,7 +86,7 @@ export default function CareersPage() {
         <section className="careers-principles page-wrap">
           <div className="careers-section-heading">
             <div>
-              <span className="section-kicker">WHY CODEX PRO</span>
+              <span className="section-kicker">WHY CODEROBO</span>
               <h2>
                 A small team.
                 <br />

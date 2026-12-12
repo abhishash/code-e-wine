@@ -417,10 +417,8 @@ export default function ReviewsPage() {
 
                                     <td className="px-5 py-4 text-right">
                                         <DropdownMenu>
-                                            <DropdownMenuTrigger asChild>
-                                                <Button variant="ghost" size="icon">
-                                                    <MoreHorizontal size={18} />
-                                                </Button>
+                                            <DropdownMenuTrigger className="inline-flex size-8 items-center justify-center rounded-lg hover:bg-muted">
+                                                <MoreHorizontal size={18} />
                                             </DropdownMenuTrigger>
 
                                             <DropdownMenuContent align="end">

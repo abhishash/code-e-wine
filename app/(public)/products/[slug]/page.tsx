@@ -23,14 +23,14 @@ export async function generateMetadata({
   const product = products.find((item) => item.slug === slug);
 
   if (!product) {
-    return { title: "Product not found | Codex Pro" };
+    return { title: "Product not found | CodeRobo" };
   }
 
   return {
-    title: `${product.name} | Codex Pro Products`,
+    title: `${product.name} | CodeRobo Products`,
     description: product.description,
     openGraph: {
-      title: `${product.name} | Codex Pro`,
+      title: `${product.name} | CodeRobo`,
       description: product.description,
       type: "website",
     },

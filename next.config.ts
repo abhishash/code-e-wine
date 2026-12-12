@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
+        protocol: "https",
+        hostname: "images.pexels.com",
+        pathname: "/photos/**",
+      },
+      {
         protocol: "http",
         hostname: "localhost",
         port: "5000",
@@ -19,8 +24,6 @@ const nextConfig: NextConfig = {
     API_URL: process.env.API_URL,
     ASSETS_URL: process.env.ASSETS_URL,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Save, RotateCcw } from "lucide-react";
 import GeneralSettings from "@/components/pages/setting/GeneralSettings";
 import { defaultGeneralSettings, GeneralSettingsType } from "@/types/settings";
+import { useGetGeneralSettingQuery } from "@/lib/redux/features/settingApi";
 
 export default function GeneralSettingsPage() {
   const [settings, setSettings] =
@@ -18,6 +19,9 @@ export default function GeneralSettingsPage() {
       ...updatedData,
     }));
   };
+  const { data, isLoading } = useGetGeneralSettingQuery();
+
+  console.log(data, isLoading);
 
   const handleSave = async () => {
     try {

@@ -9,7 +9,7 @@ import SystemSettings from "./SystemSettings";
 import SocialSettings from "./SocialSettings";
 import ContactSettings from "./ContactSettings";
 import BrandingSettings from "./BrandingSettings";
-import type { WebsiteSettings } from "@/types/settings";
+import { defaultGeneralSettings, type WebsiteSettings } from "@/types/settings";
 import { toast } from "@/components/ui/toast";
 
 
@@ -35,16 +35,11 @@ const tabs: { id: SettingsTab; label: string; icon: string }[] = [
 export default function Settings() {
   const [activeTab, setActiveTab] = useState<SettingsTab>("general");
   const [settings, setSettings] = useState<WebsiteSettings>({
-    general: {
-      siteName: "CodeRobo Technologies",
-      tagline: "Building Digital Solutions",
-      siteUrl: "https://coderobo.com",
-      description: "We build scalable software solutions.",
-    },
+    general: defaultGeneralSettings,
     branding: {
       logo: "",
       favicon: "",
-      primaryColor: "#2563eb",
+      primaryColor: "#0ea5e9",
     },
     contact: {
       email: "info@coderobo.com",

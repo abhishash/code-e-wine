@@ -1,469 +1,145 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import FounderCarousel from "../founder-carousel";
-import ProductSlider from "@/components/pages/home/product-slider";
-// import PageAnimations from "@/components/animations/PageAnimations";
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, Bot, BrainCircuit, CircuitBoard,
+  Code2, Cpu, Factory, Network, Radio, ScanEye, ShieldCheck, Workflow,
+} from 'lucide-react';
+import { industries } from '@/components/site/service-data';
 
 export const metadata: Metadata = {
-  title: "Web, Mobile & CRM Development Services | Codex Pro",
-  description:
-    "Codex Pro builds custom web applications, mobile apps, and CRM platforms, with SEO, metadata, and ongoing product maintenance for growing businesses.",
-  keywords: [
-    "web development",
-    "web application development",
-    "mobile app development",
-    "CRM development",
-    "SEO services",
-    "technical SEO",
-    "product maintenance",
-    "Codex Pro",
-  ],
-  openGraph: {
-    title: "Web, Mobile & CRM Development Services | Codex Pro",
-    description:
-      "Build and grow your digital product with custom web, mobile, and CRM development, plus SEO and ongoing maintenance.",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "Web, Mobile & CRM Development Services | Codex Pro",
-    description:
-      "Custom web, mobile, and CRM development, plus SEO and ongoing product maintenance.",
-  },
+  title: 'Engineering Intelligence. Building Tomorrow.',
+  description: 'CodeRobo engineers advanced software and explores humanoid robotics, connecting digital intelligence with the physical world.',
+  openGraph: { title: 'Engineering Intelligence. Building Tomorrow. | CodeRobo', description: 'Engineering intelligent software and developing the future of humanoid robotics.', images: [{ url: '/coderobo-logo.jpeg', width: 1600, height: 450, alt: 'CodeRobo - Innovation Continues' }] },
 };
 
-const services = [
-  {
-    number: "01",
-    id: "product-engineering",
-    title: "Product engineering",
-    description:
-      "From first sketch to launch day, we turn ambitious product ideas into dependable software people love to use.",
-    icon: (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="7" y="9" width="34" height="27" rx="4" />
-        <path d="M17 41h14M24 36v5M17 20l-5 4 5 4M31 20l5 4-5 4M27 18l-5 12" />
-      </svg>
-    ),
-  },
-  {
-    number: "02",
-    id: "ai-automation",
-    title: "AI & automation",
-    description:
-      "Make the complex feel effortless with practical AI and thoughtful automation built around your business.",
-    icon: (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M24 6v8M24 34v8M6 24h8M34 24h8M11.3 11.3l5.7 5.7m14 14 5.7 5.7m0-25.4L31 17m-14 14-5.7 5.7" />
-        <circle cx="24" cy="24" r="10" />
-        <circle cx="24" cy="24" r="3" />
-      </svg>
-    ),
-  },
-  {
-    number: "03",
-    id: "cloud-platforms",
-    title: "Cloud & platforms",
-    description:
-      "Build a secure, scalable foundation that keeps your systems fast today and ready for what comes next.",
-    icon: (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M14 35h21a8 8 0 0 0 1-15.9A12 12 0 0 0 13 17a9 9 0 0 0 1 18Z" />
-        <path d="m19 27 5-5 5 5m-5-5v12" />
-      </svg>
-    ),
-  },
+const heroImage = 'https://images.pexels.com/photos/40049041/pexels-photo-40049041.jpeg?auto=compress&cs=tinysrgb&w=2000';
+const robotImage = 'https://images.pexels.com/photos/6019019/pexels-photo-6019019.jpeg?auto=compress&cs=tinysrgb&w=1400';
+
+const systems = [
+  { icon: Bot, label: '01 / ROBOTICS', title: 'Humanoid robotics', text: 'Architecture, motion control, sensing, perception, and human–machine interaction.', href: '/services/humanoid-robotics' },
+  { icon: CircuitBoard, label: '02 / HARDWARE', title: 'Embedded systems', text: 'Firmware, microcontrollers, real-time applications, and hardware integration.', href: '/services/embedded-systems' },
+  { icon: BrainCircuit, label: '03 / INTELLIGENCE', title: 'AI & intelligent systems', text: 'Machine learning and computer vision designed for practical applications.', href: '/services/ai-intelligent-systems' },
+  { icon: Code2, label: '04 / SOFTWARE', title: 'Advanced software', text: 'Custom platforms, APIs, enterprise applications, and scalable backends.', href: '/services/software-development' },
+  { icon: Factory, label: '05 / INDUSTRY', title: 'Industrial automation', text: 'Controls, sensors, smart manufacturing, and connected processes.', href: '/services/industrial-automation' },
+  { icon: Radio, label: '06 / CONNECTIVITY', title: 'IoT solutions', text: 'Connected devices, real-time monitoring, gateways, and device platforms.', href: '/services/iot-solutions' },
 ];
 
-const technologies = [
-  { name: "Laravel", category: "Backend", description: "Robust web applications and APIs." },
-  { name: "Node.js", category: "Backend", description: "Scalable services and real-time backends." },
-  { name: "React", category: "Frontend", description: "Interactive, component-driven interfaces." },
-  { name: "Next.js", category: "Frontend", description: "Fast, full-stack React experiences." },
-  { name: "CodeIgniter", category: "Backend", description: "Lightweight PHP applications and APIs." },
-  { name: "React Native", category: "Mobile", description: "Cross-platform apps for iOS and Android." },
-  { name: "WordPress", category: "CMS", description: "Flexible content-managed websites." },
-  { name: "PHP", category: "Backend", description: "Custom server-side applications and integrations." },
-  { name: "Socket.IO", category: "Real-time", description: "Live updates and two-way communication." },
-  { name: "WebRTC", category: "Real-time", description: "Real-time audio, video, and data experiences." },
+const process = [
+  ['01', 'Discover', 'Understand the problem, the people, and the operating environment.'],
+  ['02', 'Design', 'Create technical architecture and system designs for the right solution.'],
+  ['03', 'Develop', 'Engineer software, robotic systems, and intelligent technologies.'],
+  ['04', 'Integrate', 'Bring sensors, controls, devices, and systems together.'],
+  ['05', 'Test', 'Validate performance, reliability, and real-world behavior.'],
+  ['06', 'Deliver', 'Deploy solutions and provide ongoing support as they evolve.'],
 ];
 
-const additionalServices = [
-  {
-    number: "02",
-    title: "Web application development",
-    description:
-      "Custom web apps and business platforms built around your users, workflows, and goals.",
-  },
-  {
-    number: "03",
-    title: "Mobile development",
-    description:
-      "iOS and Android apps that make everyday tasks easier for your customers and teams.",
-  },
-  {
-    number: "04",
-    title: "CRM development",
-    description:
-      "Custom CRM tools that bring customer data, sales workflows, and team activity together.",
-  },
-  {
-    number: "05",
-    title: "Service provider solutions",
-    description:
-      "Booking, scheduling, and customer portals built around the way your service business works.",
-  },
-  {
-    number: "06",
-    title: "SEO & metadata",
-    description:
-      "Technical SEO, page titles, meta descriptions, and structured metadata to improve discoverability and sharing.",
-  },
-  {
-    number: "07",
-    title: "Product maintenance",
-    description:
-      "Ongoing updates, monitoring, and improvements to keep your product reliable and secure.",
-  },
+const concepts = [
+  { label: 'CONCEPT AREA 01', title: 'Perception-ready robotics', text: 'An illustrative development area combining vision, embedded compute, and robot control.', icon: ScanEye },
+  { label: 'CONCEPT AREA 02', title: 'Connected industrial assets', text: 'An illustrative system concept for device telemetry and operations visibility.', icon: Network },
+  { label: 'CONCEPT AREA 03', title: 'Intelligent control platform', text: 'An illustrative software platform concept for monitoring and coordinated control.', icon: Workflow },
 ];
 
-
-
-const ArrowUpRight = () => (
-  <svg viewBox="0 0 20 20" aria-hidden="true">
-    <path d="M5 15 15 5M6 5h9v9" />
-  </svg>
-);
-
-export default function Home() {
-
+export default function HomePage() {
   return (
-    <>
-        <main>
-          <section className="hero page-wrap" id="home">
-            <div className="hero-copy">
-              <div className="eyebrow" data-hero-eyebrow>
-                <span className="eyebrow-dot" />
-                PRODUCT ENGINEERING · AI · CLOUD
-              </div>
-              <h1 data-hero-title>
-                Make your next
-                <br />
-                big move <span>happen.</span>
-              </h1>
-              <p className="hero-description" data-hero-description>
-                We design, build, and scale digital products that turn ambitious
-                ideas into your next competitive edge.
-              </p>
-              <div className="hero-actions" data-hero-actions>
-                <a className="button button-dark" href="mailto:hello@codeewine.dev">
-                  Tell us what you&apos;re building <ArrowUpRight />
-                </a>
-                <Link className="text-link" href="/services">
-                  Explore our services <span aria-hidden="true">↓</span>
-                </Link>
-              </div>
-              <div className="hero-proof" data-hero-proof>
-                <span className="proof-symbol" aria-hidden="true">✳</span>
-                <p>
-                  A senior team.
-                  <br />
-                  <strong>Hands-on from day one.</strong>
-                </p>
-              </div>
-            </div>
+    <main id="main-content" className="cr-home">
+      <section className="cr-hero">
+        <div className="cr-hero-grid" aria-hidden="true" />
+        <div className="cr-hero-copy cr-container">
+          <div className="cr-eyebrow cr-eyebrow-light" data-hero-eyebrow><span /> ENGINEERING INTELLIGENT SOFTWARE / BUILDING THE FUTURE OF ROBOTICS</div>
+          <h1 data-hero-title>Engineering Intelligence. <em>Building Tomorrow.</em></h1>
+          <p data-hero-description>From advanced software engineering to humanoid robotics development, CodeRobo transforms ambitious ideas into intelligent technologies.</p>
+          <div className="cr-hero-actions" data-hero-actions><Link className="cr-button cr-button-accent" href="#solutions">Explore Our Solutions <ArrowRight aria-hidden="true" /></Link><Link className="cr-button cr-button-outline" href="/contact">Start a project <ArrowUpRight aria-hidden="true" /></Link></div>
+          <div className="cr-hero-note" data-hero-proof><span className="cr-pulse" /> TWO DIVISIONS / ONE ENGINEERING MINDSET</div>
+        </div>
+        <div className="cr-hero-visual" aria-label="Humanoid robots displayed in a technology environment" data-hero-art>
+          <video className="cr-hero-video" autoPlay muted loop playsInline preload="metadata" poster={heroImage} aria-hidden="true" tabIndex={-1}>
+            <source src="/robotics-motion.mp4" type="video/mp4" />
+          </video>
+          <div className="cr-hero-image-shade" />
+          <div className="cr-hero-ring cr-hero-ring-one" /><div className="cr-hero-ring cr-hero-ring-two" />
+          <div className="cr-visual-coordinate">SYSTEMS / 01<br /><span>HUMAN-CENTERED ROBOTICS</span></div>
+          <div className="cr-visual-card"><span className="cr-visual-card-icon"><Cpu /></span><span><small>ENGINEERING FOCUS</small><strong>Intelligence in the physical world</strong></span><ArrowUpRight aria-hidden="true" /></div>
+          <span className="cr-visual-index">01 — 06</span>
+        </div>
+        <a className="cr-scroll-cue" href="#solutions"><span>SCROLL TO EXPLORE</span><ArrowDown aria-hidden="true" /></a>
+        <div className="cr-hero-bottom-line" aria-hidden="true" />
+      </section>
 
-            <div className="hero-art" aria-label="Product analytics dashboard illustration" data-hero-art>
-              <div className="art-glow" />
-              <div className="orbit orbit-one" />
-              <div className="orbit orbit-two" />
-              <div className="dashboard">
-                <div className="dashboard-top">
-                  <div className="dashboard-brand">
-                    <span className="mini-mark">n</span>
-                    northstar
-                  </div>
-                  <span className="dashboard-menu">•••</span>
-                </div>
-                <div className="dashboard-title">
-                  <div>
-                    <span className="muted-label">YOUR PRODUCT, IN PROGRESS</span>
-                    <h2>A clearer path to launch</h2>
-                  </div>
-                  <span className="avatar">A</span>
-                </div>
-                <div className="dashboard-metrics">
-                  <div className="metric-card">
-                    <span className="muted-label">PRODUCT EXPERIENCE</span>
-                    <div className="metric-value">Thoughtful</div>
-                    <span className="metric-up">Designed around people</span>
-                  </div>
-                  <div className="metric-card">
-                    <span className="muted-label">TECH FOUNDATION</span>
-                    <div className="metric-value">Ready to grow</div>
-                    <span className="metric-up">Built for what&apos;s next</span>
-                  </div>
-                </div>
-                <div className="chart-card">
-                  <div className="chart-heading">
-                    <div>
-                      <span className="muted-label">FROM FIRST IDEA TO LAUNCH</span>
-                      <strong>Good things are taking shape.</strong>
-                    </div>
-                    <span className="chart-period">This year⌄</span>
-                  </div>
-                  <div className="chart">
-                    <div className="chart-grid">
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                    <svg viewBox="0 0 420 130" preserveAspectRatio="none" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
-                          <stop offset="0%" stopColor="#b8ee4b" stopOpacity=".33" />
-                          <stop offset="100%" stopColor="#b8ee4b" stopOpacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M0 104 C28 98 30 88 60 92 S94 75 119 82 S151 61 178 69 S212 47 240 57 S275 42 300 48 S339 24 361 35 S397 13 420 17 V130 H0Z"
-                        fill="url(#chartFill)"
-                      />
-                      <path
-                        d="M0 104 C28 98 30 88 60 92 S94 75 119 82 S151 61 178 69 S212 47 240 57 S275 42 300 48 S339 24 361 35 S397 13 420 17"
-                        fill="none"
-                        stroke="#a8df43"
-                        strokeWidth="3"
-                      />
-                      <circle cx="361" cy="35" r="4" fill="#a8df43" />
-                    </svg>
-                  </div>
-                  <div className="chart-labels">
-                    <span>JAN</span><span>MAR</span><span>MAY</span><span>JUL</span><span>SEP</span><span>NOV</span>
-                  </div>
-                </div>
-                <div className="dashboard-footer">
-                  <span><i /> Thoughtfully engineered</span>
-                  <span>Built together</span>
-                </div>
-              </div>
-              <div className="floating-note">
-                <span className="note-icon">✳</span>
-                <span>              <strong>Made for momentum</strong><small>From first idea to launch</small></span>
-                <span className="note-check">✓</span>
-              </div>
-              <span className="art-caption">A little glimpse of what&apos;s possible ↗</span>
-            </div>
-          </section>
+      <section className="cr-capability-strip" aria-label="Engineering disciplines">
+        <div className="cr-container cr-capability-inner"><span>ADVANCED SOFTWARE DEVELOPMENT</span><i /><span>HUMANOID ROBOTICS</span><i /><span>AI & EMBEDDED INTELLIGENCE</span><i /><span>HARDWARE-SOFTWARE INTEGRATION</span></div>
+      </section>
 
-          <section className="trust-strip" aria-label="Our focus" data-reveal>
-            <div className="page-wrap trust-inner">
-              <span className="trust-label">YOUR PRODUCT TEAM, EXTENDED</span>
-              <span>Product strategy</span>
-              <i />
-              <span>Design & engineering</span>
-              <i />
-              <span>AI & automation</span>
-              <i />
-              <span>Cloud platforms</span>
-            </div>
-          </section>
+      <section className="cr-division-section" id="solutions">
+        <div className="cr-container">
+          <div className="cr-section-head"><div><span className="cr-kicker">CODEROBO / TWO CORE DIVISIONS</span><h2>Digital intelligence.<br /><em>Physical possibility.</em></h2></div><p>We build advanced software and develop humanoid robotics technologies, bringing equal focus to intelligent digital products and systems that interact with the world.</p></div>
+          <div className="cr-division-grid">
+            <article className="cr-division-card">
+              <div className="cr-division-visual cr-division-software-visual" aria-hidden="true"><div className="cr-division-window"><div className="cr-division-window-bar"><i /><i /><i /><span>CODEROBO / SOFTWARE</span></div><div className="cr-division-code"><span>01&nbsp; <i>const</i> platform = <b>build</b>();</span><span>02&nbsp; platform.<b>scale</b>(withPurpose);</span><span>03&nbsp; intelligence.<b>connect</b>(toPeople);</span></div><div className="cr-division-window-foot">APPLICATIONS / CLOUD / AI</div></div></div>
+              <div className="cr-division-content"><span className="cr-kicker">DIVISION 01 / CODE ROBO SOFTWARE</span><h3>Advanced software<br /><em>development.</em></h3><p>We engineer powerful, scalable, and intelligent software solutions that help businesses innovate, automate, and grow.</p><div className="cr-division-tags"><span>Custom platforms</span><span>Web & mobile</span><span>Enterprise systems</span><span>AI applications</span><span>Backend & cloud</span><span>Ongoing support</span></div><Link className="cr-text-link" href="/services/software-development">Explore software solutions <ArrowUpRight aria-hidden="true" /></Link></div>
+            </article>
+            <article className="cr-division-card">
+              <div className="cr-division-visual cr-division-robotics-visual"><Image src={robotImage} alt="Humanoid robot at a technology exhibition" fill sizes="(max-width: 800px) 100vw, 50vw" /><span>CODEROBO / ROBOTICS SYSTEMS</span><div className="cr-division-orbit" /></div>
+              <div className="cr-division-content"><span className="cr-kicker">DIVISION 02 / CODE ROBO ROBOTICS</span><h3>Humanoid robotics<br /><em>development.</em></h3><p>We explore and develop humanoid robotic technologies through mechanical engineering, embedded systems, robotics software, AI, and intelligent control.</p><div className="cr-division-tags"><span>Robot architecture</span><span>Motion & control</span><span>Embedded systems</span><span>Sensor integration</span><span>Computer vision</span><span>Human-robot interaction</span></div><Link className="cr-text-link" href="/services/humanoid-robotics">Explore robotics development <ArrowUpRight aria-hidden="true" /></Link></div>
+            </article>
+          </div>
+        </div>
+      </section>
 
-          <section className="services-section page-wrap" id="services">
-            <div className="section-heading">
-              <div>
-                <span className="section-kicker">HOW WE HELP</span>
-                <h2>One team.<br /><em>End-to-end delivery.</em></h2>
-              </div>
-              <p>
-                Bring us a challenge, a rough idea, or a product that needs a
-                better next chapter. We&apos;ll bring the strategy, design, and
-                engineering to move it forward.
-              </p>
-            </div>
-            <div className="service-grid" data-stagger>
-              {services.map((service) => (
-                <article className="service-card" key={service.number}     data-stagger-item>
-                  <div className="service-card-top">
-                    <span className="service-icon">{service.icon}</span>
-                    <span className="service-number">{service.number}</span>
-                  </div>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <Link
-                    href={`/services#${service.id}`}
-                    aria-label={`Explore ${service.title}`}
-                  >
-                    <ArrowUpRight />
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </section>
+      <section className="cr-section cr-solutions" id="technologies">
+        <div className="cr-container">
+          <div className="cr-section-head" data-reveal-heading><div><span className="cr-kicker">TECHNOLOGIES / SHARED FOUNDATION</span><h2>One foundation.<br /><em>Many possibilities.</em></h2></div><p>These technology capabilities support both divisions, from the software platforms that power products to the embedded intelligence that connects them to the physical world.</p></div>
+          <div className="cr-solution-grid" data-stagger>{systems.map(({ icon: Icon, ...item }) => <Link className="cr-solution-card" href={item.href} key={item.label} data-stagger-item><div className="cr-card-top"><span className="cr-card-icon"><Icon aria-hidden="true" /></span><span className="cr-card-label">{item.label}</span></div><h3>{item.title}</h3><p>{item.text}</p><span className="cr-card-link">Explore capability <ArrowUpRight aria-hidden="true" /></span></Link>)}</div>
+        </div>
+      </section>
 
-          <section className="additional-services page-wrap" aria-labelledby="additional-services-heading">
-            <div className="section-heading additional-services-heading">
-              <div>
-                <span className="section-kicker">MORE WAYS WE CAN HELP</span>
-                <h2 id="additional-services-heading">
-                  Services built
-                  <br />
-                  around <em>your needs.</em>
-                </h2>
-              </div>
-              <p>
-                From a first launch to the long-term care of your product, we can
-                support the work at every stage.
-              </p>
+      <section className="cr-robotics-section">
+        <div className="cr-robotics-image"><Image src={"/code-robo.jpeg"} alt="A humanoid robot with detailed sensing and mechanical features" fill sizes="(max-width: 800px) 100vw, 50vw" /><div className="cr-image-label">ROBOTICS / PERCEPTION / CONTROL</div></div>
+        <div className="cr-robotics-copy"><span className="cr-kicker cr-kicker-light">ROBOTICS / INTELLIGENCE IN MOTION</span><h2>Building intelligent <em>humanoid robots.</em></h2><p>Bringing together robotics engineering, embedded intelligence, AI, and advanced software to develop the next generation of humanoid robotic systems.</p><div className="cr-capability-list"><span><i /> Robot architecture</span><span><i /> Intelligent control</span><span><i /> Sensor technologies</span><span><i /> Motion intelligence</span><span><i /> Computer vision</span><span><i /> Human-robot interaction</span></div><Link className="cr-text-link cr-text-link-light" href="/services/humanoid-robotics">Explore humanoid robotics <ArrowUpRight aria-hidden="true" /></Link></div>
+      </section>
+
+      <section className="cr-section cr-embedded-section">
+        <div className="cr-container cr-embedded-layout">
+          <div className="cr-embedded-copy">
+            <span className="cr-kicker">ENGINEERING / AT THE EDGE</span>
+            <h2>Intelligence at<br />the <em>hardware level.</em></h2>
+            <p>Reliable systems start with a clear understanding of the physical world. We build firmware and embedded applications that connect computation, sensing, and control.</p>
+            <div className="cr-chip-list">{['Embedded C/C++', 'Microcontrollers', 'Firmware', 'RTOS', 'Sensors & actuators', 'Communication protocols', 'PCB integration', 'Hardware–software systems'].map(x => <span key={x}>{x}</span>)}
             </div>
-            <div className="additional-service-list">
-              {additionalServices.map((service) => (
-                <article className="additional-service-card" key={service.number}>
-                  <span className="additional-service-number">{service.number}</span>
-                  <div>
-                    <h3>{service.title}</h3>
-                    <p>{service.description}</p>
-                  </div>
-                  <a
-                    href={`mailto:hello@codeewine.dev?subject=${encodeURIComponent(`Let's talk about ${service.title}`)}`}
-                    aria-label={`Ask us about ${service.title}`}
-                  >
-                    <ArrowUpRight />
-                  </a>
-                </article>
-              ))}
+            <Link className="cr-text-link" href="/services/embedded-systems">Explore embedded systems <ArrowUpRight aria-hidden="true" /></Link>
+          </div>
+
+          <div className="cr-board-visual" role="img" aria-label="Animated illustration of connected embedded system components">
+            <div className="cr-board-orbit cr-orbit-a" />
+            <div className="cr-board-orbit cr-orbit-b" />
+            <div className="cr-board-node cr-node-main">
+              <CircuitBoard />
+              <span>EDGE COMPUTE</span>
             </div>
-          </section>
-
-          <section className="technology-section page-wrap" aria-labelledby="technology-heading">
-            <div className="section-heading technology-heading">
-              <div>
-                <span className="section-kicker">OUR TECH TOOLKIT</span>
-                <h2 id="technology-heading">
-                  The right tools
-                  <br />
-                  for <em>the right job.</em>
-                </h2>
-              </div>
-              <p>
-                We choose technologies to fit your product, team, and goals—not
-                the other way around. Here are some of the tools we work with.
-              </p>
+            <div className="cr-board-satellites">
+              <div className="cr-board-node cr-node-one"><Cpu /><span>CONTROL</span></div>
+              <div className="cr-board-node cr-node-two"><Radio /><span>CONNECTIVITY</span></div>
+              <div className="cr-board-node cr-node-three"><ScanEye /><span>SENSING</span></div>
+              <div className="cr-board-line cr-line-a" />
+              <div className="cr-board-line cr-line-b" />
+              <div className="cr-board-line cr-line-c" />
             </div>
-            <div className="technology-grid">
-              {technologies.map((technology, index) => (
-                <article className="technology-card" key={technology.name}>
-                  <div className="technology-card-top">
-                    <span className="technology-mark" aria-hidden="true">
-                      {technology.name.slice(0, 2)}
-                    </span>
-                    <span className="technology-category">{technology.category}</span>
-                  </div>
-                  <h3>{technology.name}</h3>
-                  <p>{technology.description}</p>
-                  <span className="technology-index" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </article>
-              ))}
-            </div>
-          </section>
+            <span className="cr-board-caption">SYSTEM INTEGRATION / 02</span>
+          </div>
+      </div>
+      </section>
 
-          <ProductSlider />
+      <section className="cr-section cr-software-section"><div className="cr-container"><div className="cr-section-head"><div><span className="cr-kicker">SOFTWARE / BUILT FOR THE SYSTEM</span><h2>Software that<br /><em>powers innovation.</em></h2></div><p>Custom applications, enterprise platforms, AI integrations, and cloud architecture that turn ambitious ideas into dependable digital products.</p></div><div className="cr-software-grid"><div className="cr-software-panel"><span className="cr-code-top"><i /><i /><i /> SYSTEMS / PLATFORM VIEW</span><div className="cr-code-lines" aria-hidden="true"><span><b>01</b> <i>const</i> system = <strong>connect</strong>(devices);</span><span><b>02</b> system.<strong>stream</strong>(telemetry);</span><span><b>03</b> <i>await</i> intelligence.<strong>interpret</strong>();</span><span><b>04</b> interface.<strong>respond</strong>(context);</span><span><b>05</b> <em>{'// software meets the physical world'}</em></span></div><div className="cr-code-footer"><span><i /> PLATFORM LAYERS</span><span>DEVICE → API → APPLICATION</span></div></div><div className="cr-software-points">{[['01', 'Custom software platforms', 'Full-stack products shaped around real workflows.'], ['02', 'Scalable backend architecture', 'APIs and services designed to grow with the system.'], ['03', 'AI-integrated applications', 'Intelligence connected to useful product experiences.'], ['04', 'Real-time interfaces', 'Responsive applications for live data and operations.']].map(([n, title, text]) => <div className="cr-software-point" key={n}><span>{n}</span><div><h3>{title}</h3><p>{text}</p></div><ArrowUpRight aria-hidden="true" /></div>)}</div></div></div></section>
 
-          <section className="about-section" id="about">
-            <div className="page-wrap about-inner">
-              <div className="about-stamp" aria-hidden="true" data-reveal>
-                <span>THOUGHTFUL BY DESIGN</span>
-                <b>✳</b>
-                <span>BUILT TO MAKE A DIFFERENCE</span>
-              </div>
-              <div className="about-copy" data-reveal-heading>
-                <span className="section-kicker">YOUR PARTNERS IN THE WORK</span>
-                <h2>Built with you.<br /><em>Not just for you.</em></h2>
-                <p>
-                  We&apos;re an independent software studio for teams ready to
-                  make their next move. We bring clear thinking, considered
-                  design, and senior engineering to every stage of the journey.
-                </p>
-                <Link className="text-link" href="/about#approach">
-                  How we work <ArrowUpRight />
-                </Link>
-              </div>
-              <div className="about-aside" data-reveal>
-                <div className="aside-line" />
-                <p>
-                  No hand-offs between departments. You work directly with the
-                  people designing and building your product—with clarity at
-                  every step.
-                </p>
-                <div className="about-stats">
-                  <div><strong>One team</strong><span>strategy through launch</span></div>
-                  <div><strong>Built to fit</strong><span>your goals, your context</span></div>
-                </div>
-              </div>
-            </div>
-          </section>
+      <section className="cr-process-section"><div className="cr-container"><div className="cr-section-head cr-section-head-light"><div><span className="cr-kicker cr-kicker-light">OUR ENGINEERING PROCESS</span><h2>From complex challenge<br />to <em>integrated solution.</em></h2></div><p>Clear steps keep ambitious engineering grounded—so the system is understood, built, tested, and ready for the environment it serves.</p></div><div className="cr-process-grid">{process.map(([number, title, text]) => <article className="cr-process-step" key={number}><span>{number}</span><div className="cr-process-mark"><i /></div><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
 
-          <section className="founders-section page-wrap">
-            <div className="section-heading founders-heading" data-reveal-heading>
-              <div>
-                <span className="section-kicker">THE PEOPLE BEHIND THE WORK</span>
-                <h2>
-                  Our <em>founders.</em>
-                </h2>
-              </div>
-              <p>
-                A small team of operators, builders, and strategists who care deeply
-                about making technology useful, human, and genuinely valuable.
-              </p>
-            </div>
+      <section className="cr-section cr-industries" id="industries"><div className="cr-container cr-industries-layout"><div><span className="cr-kicker">APPLICATION CONTEXTS</span><h2>Engineering for<br /><em>real environments.</em></h2><p>Every industry brings different constraints. We build around the workflows, hardware, and people that make each system work.</p><Link className="cr-text-link" href="/contact">Discuss your application <ArrowUpRight aria-hidden="true" /></Link></div><div className="cr-industry-grid">{industries.map((industry, index) => <div className="cr-industry" key={industry}><span>0{index + 1}</span><strong>{industry}</strong><ArrowUpRight aria-hidden="true" /></div>)}</div></div></section>
 
-            <FounderCarousel />
-          </section>
+      <section className="cr-section cr-concepts-section"><div className="cr-container"><div className="cr-section-head"><div><span className="cr-kicker">ILLUSTRATIVE DEVELOPMENT AREAS</span><h2>Ideas made tangible<br /><em>through engineering.</em></h2></div><p>These examples describe areas CodeRobo can help develop. They are concept categories, not claims of completed client projects.</p></div><div className="cr-concept-grid">{concepts.map(({ icon: Icon, ...item }) => <article className="cr-concept-card" key={item.label}><div className="cr-concept-art"><span className="cr-concept-gridlines" /><Icon aria-hidden="true" /><span className="cr-concept-crosshair">+</span><span className="cr-concept-label">{item.label}</span></div><div className="cr-concept-copy"><h3>{item.title}</h3><p>{item.text}</p><span>ILLUSTRATIVE CONCEPT</span></div></article>)}</div><Link className="cr-text-link" href="/projects">Explore development areas <ArrowUpRight aria-hidden="true" /></Link></div></section>
 
-          <section className="purpose-section page-wrap">
-            <div className="purpose-grid" data-stagger>
-              <article className="purpose-card" data-stagger-item>
-                <span className="purpose-number">01</span>
-                <h3>Mission</h3>
-                <p>
-                  To turn complex challenges into practical, high-impact digital
-                  solutions that help people and businesses move forward with clarity.
-                </p>
-              </article>
+      <section className="cr-section cr-why-section"><div className="cr-container cr-why-layout"><div><span className="cr-kicker cr-kicker-light">WHY CODEROBO</span><h2>One team for the<br /><em>whole system.</em></h2><p>Bring one subsystem or the complete challenge. We work across disciplines to make the pieces fit and the technology practical.</p><Link className="cr-text-link cr-text-link-light" href="/about">About our approach <ArrowUpRight aria-hidden="true" /></Link></div><div className="cr-why-points">{[['01', 'Hardware + software expertise'], ['02', 'End-to-end engineering'], ['03', 'Custom technology development'], ['04', 'Scalable system architecture'], ['05', 'Innovation grounded in application']].map(([n, text]) => <div key={n}><span>{n}</span><strong>{text}</strong><ShieldCheck aria-hidden="true" /></div>)}</div></div></section>
 
-              <article className="purpose-card purpose-card-featured" data-stagger-item>
-                <span className="purpose-number">02</span>
-                <h3>Vision</h3>
-                <p>
-                  To be the trusted technology partner that helps ambitious teams grow,
-                  innovate, and lead with confidence in an ever-changing world.
-                </p>
-              </article>
-
-              <article className="purpose-card" data-stagger-item>
-                <span className="purpose-number">03</span>
-                <h3>Value</h3>
-                <p>
-                  We believe thoughtful design, senior execution, and honest
-                  collaboration create products that are useful, dependable, and built to last.
-                </p>
-              </article>
-            </div>
-          </section>
-
-          <section className="approach-section page-wrap" id="work" data-reveal>
-            <div>
-              <span className="section-kicker">A GOOD PLACE TO START</span>
-              <h2>What could we<br />build together?</h2>
-            </div>
-            <a className="button button-lime" href="mailto:hello@codeewine.dev">
-              Let&apos;s talk <ArrowUpRight />
-            </a>
-            <span className="approach-spark" aria-hidden="true">✳</span>
-          </section>
-        </main>
-    </>
+      <section className="cr-final-cta"><div className="cr-container cr-final-inner"><span className="cr-kicker cr-kicker-light">YOUR NEXT ENGINEERING CHALLENGE</span><h2>Let&apos;s engineer<br /><em>something extraordinary.</em></h2><p>Have an ambitious technology idea? Let&apos;s turn your vision into an intelligent, connected, and scalable solution.</p><div className="cr-hero-actions"><Link className="cr-button cr-button-accent" href="/contact">Discuss your project <ArrowRight aria-hidden="true" /></Link><Link className="cr-button cr-button-outline" href="/contact#contact-form">Contact our team <ArrowUpRight aria-hidden="true" /></Link></div><span className="cr-final-coordinate">CODEROBO / BUILDING WHAT COMES NEXT</span></div></section>
+    </main>
   );
 }

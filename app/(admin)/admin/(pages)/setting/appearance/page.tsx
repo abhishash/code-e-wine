@@ -6,7 +6,7 @@ import BrandingSettings from "@/components/pages/setting/BrandingSettings";
 
 export default function AppearanceSettings() {
     const [branding, setBranding] = useState<BrandingSettingsType>({
-        primaryColor: "#2563eb",
+        primaryColor: "#0ea5e9",
         favicon: "",
         logo: "",
     });

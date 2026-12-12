@@ -24,7 +24,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { IContactQuery, useGetContactInfoQuery } from '@/lib/redux/features/contactApi'
+import { ContactStatus, IContactQuery, useGetContactInfoQuery } from '@/lib/redux/features/contactApi'
 import DataTable, { DataTableColumn } from '@/components/common/DataTable'
 import { formatDate } from '@/lib/formatDate'
 
@@ -51,7 +51,7 @@ const ContactQueriesPage = () => {
         resolved: queryList.filter(q => q.status === 'resolved').length,
     }
 
-    const updateStatus = (id: string, status: string) => {
+    const updateStatus = (id: string, status: ContactStatus) => {
         // setQueryList(prev =>
         //     prev.map(query =>
         //         query.id === id
@@ -61,7 +61,7 @@ const ContactQueriesPage = () => {
         // )
 
         setSelectedQuery(current =>
-            current?.id === id
+            current?._id === id
                 ? { ...current, status }
                 : current
         )
@@ -327,7 +327,7 @@ const ContactQueriesPage = () => {
 
                                 <select
                                     value={selectedQuery.status}
-                                    onChange={e => updateStatus(selectedQuery._id, e.target.value)}
+                                    onChange={e => updateStatus(selectedQuery._id, e.target.value as ContactStatus)}
                                     className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-primary"
                                 >
                                     <option value="new">New</option>

@@ -1,236 +1,29 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-
-const principles = [
-  {
-    number: "01",
-    title: "Clarity before code",
-    description:
-      "We make space to understand the real problem, align on what matters, and find a clear path forward.",
-  },
-  {
-    number: "02",
-    title: "Craft with purpose",
-    description:
-      "Good details add up. We pair considered design with dependable engineering to make products feel effortless.",
-  },
-  {
-    number: "03",
-    title: "Better, together",
-    description:
-      "The best work happens in the open. You collaborate directly with the people shaping and building your product.",
-  },
-];
-
-const steps = [
-  {
-    number: "01",
-    title: "Listen",
-    description:
-      "We get to know your goals, your people, and what is getting in the way.",
-  },
-  {
-    number: "02",
-    title: "Shape",
-    description:
-      "Together, we turn the opportunity into a focused plan and a shared picture of success.",
-  },
-  {
-    number: "03",
-    title: "Build",
-    description:
-      "A small, senior team works in the open, making useful progress you can see.",
-  },
-  {
-    number: "04",
-    title: "Learn",
-    description:
-      "We launch thoughtfully, listen closely, and help your product keep getting better.",
-  },
-];
-
-const ArrowUpRight = () => (
-  <svg viewBox="0 0 20 20" aria-hidden="true">
-    <path d="M5 15 15 5M6 5h9v9" />
-  </svg>
-);
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, Blocks, CircuitBoard, DraftingCompass, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: "About Codex Pro — Thoughtful Software, Meaningful Progress",
-  description:
-    "Meet Codex Pro, an independent software studio partnering with ambitious teams to make digital products clear, useful, and ready for what comes next.",
+  title: 'About CodeRobo',
+  description: 'CodeRobo is a technology and engineering company focused on advanced software development and humanoid robotics development.',
 };
 
+const principles = [
+  { icon: DraftingCompass, title: 'Start with the system', text: 'Understand the environment, interfaces, and constraints before choosing a solution.' },
+  { icon: Blocks, title: 'Integrate by design', text: 'Treat hardware, firmware, intelligence, and software as parts of one product.' },
+  { icon: ShieldCheck, title: 'Engineer for use', text: 'Make reliability, usability, and validation part of the work from the beginning.' },
+];
+
 export default function AboutPage() {
-  return (
-    <>
-      <main className="about-page">
-        <section className="about-hero page-wrap">
-          <div className="about-hero-copy">
-            <div className="about-eyebrow">
-              <span className="eyebrow-dot" />
-              AN INDEPENDENT SOFTWARE STUDIO
-            </div>
-            <h1>
-              Thoughtful software.
-              <br />
-              <em>Meaningful progress.</em>
-            </h1>
-            <p>
-              We bring clear thinking, considered design, and senior engineering
-              to ambitious teams ready to make their next move.
-            </p>
-            <div className="about-hero-actions">
-              <a
-                className="button button-dark"
-                href="mailto:hello@codeewine.dev"
-              >
-                Get to know us <ArrowUpRight />
-              </a>
-              <a className="text-link" href="#principles">
-                What we believe <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
+  return <main id="main-content" className="cr-page cr-about-page">
+    <section className="cr-page-hero cr-container"><div className="cr-eyebrow"><span /> ABOUT CODEROBO / TWO ENGINEERING DIVISIONS</div><h1>Engineering intelligent software. <em>Building the future of robotics.</em></h1><p>CodeRobo develops advanced digital solutions and explores intelligent humanoid technologies that connect software intelligence with the physical world.</p><Link className="cr-button cr-button-dark" href="/contact">Talk to our team <ArrowUpRight aria-hidden="true" /></Link><div className="cr-page-hero-code"><CircuitBoard aria-hidden="true" /><span>SOFTWARE<br />AND ROBOTICS</span><i>CR / 001</i></div></section>
+    <section className="cr-about-statement"><div className="cr-container cr-about-statement-inner"><span className="cr-kicker cr-kicker-light">OUR POINT OF VIEW</span><h2>Engineering intelligence.<br /><em>Building tomorrow.</em></h2><p>CodeRobo is a technology and engineering company specializing in advanced software development and humanoid robotics. We design intelligent software platforms and custom digital solutions while exploring robotic technologies that connect intelligence with the physical world.</p></div></section>
+    <section className="cr-section"><div className="cr-container"><div className="cr-section-head"><div><span className="cr-kicker">HOW WE THINK</span><h2>Engineering with<br /><em>the whole system in view.</em></h2></div><p>We bring a practical, integrated mindset to every engagement—whether the work starts with a device, a software platform, or an ambitious technical question.</p></div><div className="cr-principle-grid">{principles.map(({ icon: Icon, ...item }, i) => <article className="cr-principle" key={item.title}><span>0{i + 1} / PRINCIPLE</span><Icon aria-hidden="true" /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
 
-          <div className="about-hero-art">
-            <div className="about-art-orbit about-art-orbit-one" />
-            <div className="about-art-orbit about-art-orbit-two" />
-            <div className="about-art-spark" aria-hidden="true">
-              ✳
-            </div>
-            <div className="about-art-card">
-              <span className="about-art-label">A GOOD PARTNERSHIP</span>
-              <h2>
-                Clear minds.
-                <br />
-                <em>Good work.</em>
-              </h2>
-              <div className="about-art-rule" />
-              <div className="about-art-points">
-                <span>
-                  <i /> Shared understanding
-                </span>
-                <span>
-                  <i /> Thoughtful decisions
-                </span>
-                <span>
-                  <i /> Progress you can feel
-                </span>
-              </div>
-            </div>
-            <span className="about-art-caption">Better, built together</span>
-          </div>
-        </section>
+    <section className="cr-about-capabilities"><div className="cr-container cr-about-capabilities-inner"><div><span className="cr-kicker cr-kicker-light">A CONNECTED CAPABILITY SET</span><h2>One conversation.<br /><em>Many disciplines.</em></h2><p>From early architecture through integration and validation, CodeRobo works across the technology stack to help teams make their systems real.</p></div>
+    
+    <div className="cr-discipline-map"><span className="cr-map-core text-[11px]!">CODEROBO ENGINEERING</span><div className="cr-map-orbit"><span className="cr-map-item cr-map-one">ROBOTICS</span><span className="cr-map-item cr-map-two">EMBEDDED</span><span className="cr-map-item cr-map-three">AI / VISION</span><span className="cr-map-item cr-map-four">SOFTWARE</span><span className="cr-map-item cr-map-five">INDUSTRIAL</span><span className="cr-map-item cr-map-six">IoT</span></div><i className="cr-map-ring cr-map-ring-one" /><i className="cr-map-ring cr-map-ring-two" /></div></div>
+    </section>
 
-        <section className="about-story">
-          <div className="page-wrap about-story-inner">
-            <div>
-              <span className="section-kicker">THE WORK BEHIND THE WORK</span>
-              <h2>
-                Good software
-                <br />
-                is a <em>team sport.</em>
-              </h2>
-            </div>
-            <div className="about-story-copy">
-              <p>
-                The most useful technology starts with people: the people using
-                it, the people building it, and the people working to make a
-                business better.
-              </p>
-              <p>
-                That is why we work as an extension of your team. No unnecessary
-                hand-offs or mystery around the process—just close collaboration
-                and thoughtful work, from the first conversation onward.
-              </p>
-              <Link className="text-link" href="/#services">
-                See how we can help <ArrowUpRight />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="about-principles page-wrap" id="principles">
-          <div className="about-section-heading">
-            <div>
-              <span className="section-kicker">WHAT WE BELIEVE</span>
-              <h2>
-                A few things
-                <br />
-                we won&apos;t compromise.
-              </h2>
-            </div>
-            <p>
-              How we work matters as much as what we make. These principles
-              shape every partnership and every product.
-            </p>
-          </div>
-          <div className="about-principle-grid">
-            {principles.map((principle) => (
-              <article className="about-principle-card" key={principle.number}>
-                <span className="about-principle-number">
-                  {principle.number}
-                </span>
-                <div className="about-principle-mark" aria-hidden="true">
-                  ✳
-                </div>
-                <h3>{principle.title}</h3>
-                <p>{principle.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="about-process" id="approach">
-          <div className="page-wrap about-process-inner">
-            <div className="about-process-heading">
-              <span className="section-kicker">A BETTER WAY TO BUILD</span>
-              <h2>
-                From first
-                <br />
-                question to <em>what&apos;s next.</em>
-              </h2>
-              <p>
-                Good work is a series of small, considered steps. We keep the
-                process collaborative, useful, and moving forward.
-              </p>
-            </div>
-            <div className="about-process-steps">
-              {steps.map((step) => (
-                <article className="about-process-step" key={step.number}>
-                  <span>{step.number}</span>
-                  <div>
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="about-cta page-wrap">
-          <div>
-            <span className="section-kicker">
-              GOOD THINGS START WITH A CONVERSATION
-            </span>
-            <h2>
-              Have a challenge
-              <br />
-              worth <em>solving?</em>
-            </h2>
-          </div>
-          <a className="button button-lime" href="mailto:hello@codeewine.dev">
-            Let&apos;s talk <ArrowUpRight />
-          </a>
-          <span className="about-cta-spark" aria-hidden="true">
-            ✳
-          </span>
-        </section>
-      </main>
-
-      
-    </>
-  );
+    <section className="cr-about-process"><div className="cr-container cr-about-process-inner"><div><span className="cr-kicker">READY TO EXPLORE</span><h2>Bring us the<br /><em>hard problem.</em></h2></div><div><p>Start with a system you want to build, a process you want to improve, or a technical question you need to answer. We&apos;ll help shape a practical next step.</p><Link className="cr-text-link" href="/contact">Start a conversation <ArrowRight aria-hidden="true" /></Link></div></div></section>
+  </main>;
 }
